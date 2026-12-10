@@ -1,66 +1,66 @@
-print ("-- Saque Eletrônico --")
+print("-- Electronic Withdrawal System --")
 
-from acesso import Verificar_acesso
+from user import verify_access
 
 
-nome_cliente = "Estevão Rodrigues"
-tipo_de_conta = "Conta corrente"
-saldo_conta = 2300.00
+customer_name = "Estevão Rodrigues"
+account_type = "Checking Account"
+account_balance = 2300.00
 
-def opcaos():
-    global saldo_conta
+
+def options():
+    global account_balance
+
     while True:
-        print ("1 Consultar Saldo")
-        print ("2 Depositar dinheiro")
-        print ("3 Sacar dinheiro")
-        print ("4 Consultar extrato")
-        print ("5 Sair")
+        print("1 Check Balance")
+        print("2 Deposit Money")
+        print("3 Withdraw Money")
+        print("4 Check Statement")
+        print("5 Exit")
 
-    
-        choice = input ("\nEscolha uma opção:")
+        choice = input("\nChoose an option: ")
 
         if choice == "1":
-            print(f"\nSeu saldo atual é: R$ {saldo_conta:.2f}")
-
+            print(f"\nYour current balance is: R$ {account_balance:.2f}")
 
         elif choice == "2":
-            deposito = float(input("Informe o valor do depósito: "))
-            if deposito <= 0:
-                print("Valor de depósito inválido!.")
-            else:
-                saldo_conta += deposito
-                print(f"Depósito no valor de R$ {deposito:.2f} realizado como sucesso!")
+            deposit = float(input("Enter the deposit amount: "))
 
+            if deposit <= 0:
+                print("Invalid deposit amount!")
+            else:
+                account_balance += deposit
+                print(f"Deposit of R$ {deposit:.2f} completed successfully!")
 
         elif choice == "3":
-            saque = float(input("Informe o valor do saque:"))
+            withdrawal = float(input("Enter the withdrawal amount: "))
 
-            if saque <= 0:
-                print("Valor de saque inválido!.")
-            elif saque > saldo_conta:
-                print("Saldo insuficiente para o saque")
+            if withdrawal <= 0:
+                print("Invalid withdrawal amount!")
+            elif withdrawal > account_balance:
+                print("Insufficient balance for withdrawal!")
             else:
-                saldo_conta -= saque
-                print(f"Saque no valor de {saque:.2f} realizado com sucesso!")
+                account_balance -= withdrawal
+                print(f"Withdrawal of R$ {withdrawal:.2f} completed successfully!")
 
-        
         elif choice == "4":
-            print(f"\nExtrato da conta de: {nome_cliente}")
-            print(f"\nTipo de conta: {tipo_de_conta}")
-            print(f"\nSaldo atual: R$ {saldo_conta:.2f}")
+            print(f"\nAccount statement for: {customer_name}")
+            print(f"\nAccount type: {account_type}")
+            print(f"\nCurrent balance: R$ {account_balance:.2f}")
 
         elif choice == "5":
-            print("Saindo do sistema...")
-            break   
+            print("Exiting the system...")
+            break
 
-        else: 
-            print("Opção inválida. Por favor, escolha uma opção válida.")
-        
-        
-        input ("\nPressione Enter para voltar para o Menu Principal...")
+        else:
+            print("Invalid option. Please choose a valid option.")
 
-if Verificar_acesso():
-    opcaos()
+        input("\nPress Enter to return to the main menu...")
+
+
+if verify_access():
+    options()
+
 
     
         
